@@ -88,4 +88,32 @@ describe('qualified class lookups', () => {
     expect(matches).toHaveLength(1);
     expect(matches[0].qualifiedName).toBe('User');
   });
+  it('stores parser-derived symbol ranges as one-based editor lines', async () => {
+    const graph = createKnowledgeGraph();
+    const model = createSemanticModel();
+    const symbolTable = model.symbols;
+    const astCache = createASTCache();
+
+    await processParsing(
+      graph,
+      [
+        {
+          path: 'src/LineNumbers.cs',
+          content: 'using System;\npublic class LineNumbers {\n  public void Run() {}\n}\n',
+        },
+      ],
+      symbolTable,
+      astCache,
+    );
+
+    const classNode = graph.nodes.find(
+      (node) => node.label === 'Class' && node.properties.name === 'LineNumbers',
+    );
+    const methodNode = graph.nodes.find(
+      (node) => node.label === 'Method' && node.properties.name === 'Run',
+    );
+
+    expect(classNode?.properties.startLine).toBe(2);
+    expect(methodNode?.properties.startLine).toBe(3);
+  });
 });

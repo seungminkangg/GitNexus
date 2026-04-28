@@ -356,7 +356,8 @@ const processParsingSequential = async (
 
     // Vue SFC preprocessing: extract <script> block content
     let parseContent = file.content;
-    let lineOffset = 0;
+    // Tree-sitter rows are zero-based; stored source lines are editor-facing one-based.
+    let lineOffset = 1;
     let isVueSetup = false;
     if (language === SupportedLanguages.Vue) {
       const extracted = extractVueScript(file.content);
