@@ -69,8 +69,11 @@ jobs:
             slug: gitnexus
 
     steps:
+      # Only reusable callers supply inputs.tag. Direct tag pushes get the tag
+      # from github.ref, so validating the empty input here would reject every
+      # real release before the downstream tag/version check can run.
       - name: Validate tag input
-        if: github.event_name == 'workflow_call' || github.event_name == 'push'
+        if: github.event_name == 'workflow_call'
         shell: bash
         env:
           TAG_INPUT: ${{ inputs.tag }}

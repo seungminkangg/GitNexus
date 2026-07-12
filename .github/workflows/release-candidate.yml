@@ -1,15 +1,9 @@
 name: Release Candidate
 
 on:
-  # Publish a release-candidate build whenever a merge/commit lands on main.
-  # Docs/README-only changes are filtered out so prose updates don't
-  # cut a release.
-  push:
-    branches: [main]
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
-      - 'LICENSE'
+  # Releasing is intentionally manual until this fork has its own npm and
+  # registry credentials. This prevents ordinary main maintenance from
+  # creating incomplete release tags or failed publication runs.
   workflow_dispatch:
     inputs:
       bump:
