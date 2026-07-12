@@ -6,7 +6,8 @@ name: Publish
 # double-publish race this unification closes.
 #
 # Two release modes, both routed through this file:
-#   • Release candidate (rc)  — triggered by push to `main` or workflow_dispatch.
+#   • Release candidate (rc)  — disabled in this fork until its publishing
+#       credentials and GitHub App are configured.
 #       The RC path computes the next rc version, applies it in-CI, pushes a
 #       detached release commit with v<X.Y.Z>-rc.<N> + rc/<SHA> marker
 #       atomically, then publishes to npm with --tag rc and creates a GitHub
@@ -28,11 +29,6 @@ name: Publish
 
 on:
   push:
-    branches: [main]
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
-      - 'LICENSE'
     tags:
       # Negative-globbed exclusion of RC tags this workflow itself produces
       # (see the SELF-TRIGGER INVARIANT in the header comment).
