@@ -70,5 +70,14 @@ jobs:
       - uses: ./.github/actions/setup-gitnexus
         with:
           build: 'true'
+      # Kotlin is an optional native dependency in the v1.6.2 source line.
+      # npm may omit it on Windows after a soft native-install failure, which
+      # makes every Kotlin resolver test report empty graphs.  GitHub's Windows
+      # runners have the C++ toolchain, so install it explicitly here and keep
+      # the cross-platform suite exercising the supported Kotlin parser.
+      - name: Install optional Kotlin grammar on Windows
+        if: runner.os == 'Windows'
+        run: npm install --no-save --no-package-lock tree-sitter-kotlin@0.3.8
+        working-directory: gitnexus
       - run: npx vitest run
         working-directory: gitnexus
